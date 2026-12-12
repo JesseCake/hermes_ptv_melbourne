@@ -253,3 +253,10 @@ publishes through the Open Data portal. GTFS plus GTFS-Realtime is the current, 
 | `realtime.py` | Fetches the live feed and applies delays and cancellations |
 | `speech.py` | Picks the trains and writes the spoken lines |
 | `cli.py` | `hermes ptv-trains refresh / status / stations / test` |
+
+## Licence
+
+MIT: see [LICENSE](LICENSE).
+
+This covers the plugin's own code. The timetable and live data come from the Transport Victoria
+open data portal at run time and are subject to that portal's terms.
