@@ -31,7 +31,7 @@ Street** (citybound). Not V/Line, trams or buses, and not trips in other directi
 tools included PTV departures. [Hermes Agent](https://github.com/NousResearch/hermes-agent) now does
 the agent part far better than one person's project could, so Supernova's household features are
 being ported to Hermes as plugins, alongside
-[Supernova's speakers](https://github.com/JesseCake/Hermes_supernova_speaker_plugin) and
+[Supernova's speakers](https://github.com/JesseCake/hermes_supernova_speaker_plugin) and
 [memory](https://github.com/JesseCake/hermes_supernova_memory). This one was rewritten along the way
 (see [Changes from Supernova](#changes-from-supernova)).
 
@@ -109,7 +109,7 @@ From here on the timetable keeps itself up to date.
 
 ### On smart speakers
 
-With [Supernova's speakers](https://github.com/JesseCake/Hermes_supernova_speaker_plugin), the
+With [Supernova's speakers](https://github.com/JesseCake/hermes_supernova_speaker_plugin), the
 answer is already short and speakable. If you've trimmed the voice agent's tools, turn this toolset
 on for the speakers, and optionally give it a spoken cue while it looks things up:
 
