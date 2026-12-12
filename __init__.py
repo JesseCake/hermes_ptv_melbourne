@@ -19,6 +19,9 @@ logger = logging.getLogger(__name__)
 TOOLSET = "ptv"
 KEY_ENV = "PTV_API_KEY"
 
+# Said by Supernova speakers while a tool runs (any plugin may define this; nothing else reads it).
+SPOKEN_CUES = {"train_departures": "Checking the trains."}
+
 DEFAULTS = {
     "station": "Anstey",         # any metro station name, as you'd say it
     "stop_name": "",             # how it is said; default: the timetable's name ("Anstey Station")
