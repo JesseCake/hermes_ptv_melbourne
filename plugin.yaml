@@ -1,0 +1,14 @@
+name: ptv-trains
+label: PTV trains
+version: 0.1.0
+description: >
+  Next Melbourne metro trains from your station to Flinders Street, with live delays and
+  cancellations (PTV GTFS timetable plus the GTFS-Realtime trip-updates feed). Ported from Supernova.
+author: Jesse
+provides_tools:
+  - train_departures
+optional_env:
+  - name: PTV_API_KEY
+    description: "Transport Victoria Open Data API key, for live delays (timetable-only without it)"
+    url: "https://opendata.transport.vic.gov.au/"
+    secret: true

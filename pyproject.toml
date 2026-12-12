@@ -1,0 +1,8 @@
+[project]
+name = "hermes-ptv-trains"
+version = "0.1.0"
+description = "Hermes plugin: PTV train departures with live delays"
+requires-python = ">=3.11"
+dependencies = [
+    "gtfs-realtime-bindings>=1.0",
+]
