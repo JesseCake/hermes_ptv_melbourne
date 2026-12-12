@@ -6,6 +6,10 @@ from datetime import datetime, timedelta
 
 from .timetable import MELB, Departure
 
+# The longest normal wait for a metro train is the overnight one, under 5 hours (last train around
+# midnight, first around 5 AM). A longer wait means the line is closed, usually for works.
+GAP_S = 6 * 3600
+
 
 def clock(ts: float, now: float) -> str:
     dt = datetime.fromtimestamp(ts, MELB)
@@ -73,6 +77,10 @@ def next_trains(deps: list[Departure], now: float, stop_name: str, walk: int, co
     if not picked:
         return f"No trains from {stop_name} to Flinders Street in the next day."
     head = f"Trains from {stop_name} to Flinders Street" + (f" ({walk} minute walk to the station):" if walk else ":")
+    first = next((d for d in picked if not d.cancelled), None)
+    if first and first.when - now > GAP_S:
+        head = (f"No trains from {stop_name} to Flinders Street until {clock(first.when, now)}. "
+                "The line is probably closed for works, with replacement buses.\n" + head)
     return "\n".join([head] + [_line(d, now, walk) for d in picked])
 
 

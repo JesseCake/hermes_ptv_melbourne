@@ -159,8 +159,9 @@ and `arrive_by` (`HH:MM`, 24-hour). Its schema is short and fixed, so it costs a
 - **Arrive by:** the *latest* `count` trains you can walk to that still reach Flinders Street by
   then, and how early each gets there ("cutting it fine" under 2 minutes). If none makes it, the
   first one after. A time that has already passed today means tomorrow.
-- **No trains:** if nothing runs for the next day and a half, it says when the next train is and
-  that the line is probably closed for works, with replacement buses.
+- **No trains:** if the next train is more than 6 hours away (the longest normal wait, overnight,
+  is under 5), it says when the next train is and that the line is probably closed for works, with
+  replacement buses.
 
 The answer is the finished sentence, not raw data, so a small local model only has to read it out.
 
@@ -211,8 +212,7 @@ agent). Errors are logged with `ptv-trains:` in the agent's `logs/agent.log`.
 | "No metro station called 'Ansty'. Did you mean: Anstey Station?" | The station name doesn't match | Fix `station`; `hermes ptv-trains stations ans` searches names |
 | "(No live data: PTV_API_KEY is not set.)" | No key in *this agent's* `.env` | Add it (step 3) and restart the gateway |
 | "(Live data unavailable, timetable times only.)" | The live feed failed: network, or a wrong key | Check the key; the log has the error. Timetable times are still right |
-| "No trains ... The line is probably closed for works" | The published timetable has no trains, usually planned works with replacement buses | Nothing to fix; check PTV for the bus timetable |
-| Trains only many hours away | Same as above, for a closure shorter than a day and a half | As above |
+| "No trains ... The line is probably closed for works" | The published timetable has no trains for over 6 hours, usually planned works with replacement buses | Nothing to fix; check PTV for the bus timetable |
 | "A refresh is already running" | Another refresh holds the lock | Wait; a lock older than an hour is cleared automatically |
 | `plugins enable` fails, or `ptv-trains` isn't a command | The link points at the wrong folder | The link must point at the folder holding `plugin.yaml`; `ls -l ~/.hermes/plugins/` |
 | The agent never uses the tool | The toolset is off for that platform | `hermes tools enable ptv --platform <platform>` |
