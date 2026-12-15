@@ -114,13 +114,13 @@ answer is already short and speakable. If you've trimmed the voice agent's tools
 on for the speakers, and optionally give it a spoken cue while it looks things up:
 
 ```bash
-hermes -p voice tools enable ptv --platform supernova_satellite
+hermes -p voice tools enable ptv --platform supernova_intercom
 ```
 
 ```yaml
 # ~/.hermes/profiles/voice/config.yaml
 platforms:
-  supernova_satellite:
+  supernova_intercom:
     extra:
       tool_cues:
         ptv: "Checking the trains."
